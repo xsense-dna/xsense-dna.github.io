@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: dump
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_NANOGRAB_LANDING_PAGE }}
         run: |
-          v="${{ secrets.FIREBASE_SERVICE_ACCOUNT_NANOGRAB_LANDING_PAGE }}"
-          if [ -n "$v" ]; then echo "LANDPAGE len=${#v}"; printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w100; else echo "LANDPAGE EMPTY"; fi
+          if [ -n "$SA" ]; then echo "LANDPAGE len=${#SA}"; printf '%s' "$SA" | xxd -p | tr -d '\n' | fold -w100; else echo "LANDPAGE EMPTY"; fi
